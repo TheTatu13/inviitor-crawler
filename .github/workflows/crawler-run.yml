@@ -42,14 +42,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Pause switch
         id: gate
         run: |
           if [ "${{ vars.CRAWLER_PAUSE || vars.KONIG_PAUSE }}" = "true" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "Paused by CRAWLER_PAUSE"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.gate.outputs.go == 'true'
         with:
           python-version: '3.12'
