@@ -153,6 +153,7 @@ def crawl(ctx: FirmCtx, max_careers: int = 4, max_second_level: int = 3) -> None
 
 # ---------- layers: each returns (label, legacy_jobs) or None when it does not apply ----------
 
+CITY_FETCHES = 120               # extra requests a recipe firm may spend per run on reading the city from ad pages
 RECIPE_MAX_FAIL_SHARE = 0.30     # more than this share of the sampled URLs failing the ad proof: the recipe is dropped and the firm flagged
 
 
@@ -199,11 +200,24 @@ def run_link_recipe(ctx: FirmCtx, r: dict) -> list[dict]:
         ctx.flags.append("recipe_drift")
         return []
     jobs, fetched = [], 0
+    pending = [u for u in urls if confirmed.get(u) is None and L.trusted_title(links[u]) and not J.infer_city(links[u])]
+    extra = min(CITY_FETCHES, len(pending))                   # ads whose link text names no place: the page does (QA_RULES 2.1)
+    ctx.max_requests += extra
+    ctx.deadline += 3.0 * extra
+    enrich = extra > 0
     for u in urls:
         text = links[u]
         job = confirmed.get(u)
         if job is None and L.trusted_title(text):
             city = J.infer_city(text)
+            if not city and enrich:
+                try:
+                    city = J.page_city(ctx.get_ad(u), u)
+                except BudgetExceeded:
+                    enrich = False
+                    ctx.flags.append("city_enrich_capped")
+                except Exception:  # noqa: BLE001 - a page that fails keeps the job without a city (it is refused at publish, not guessed)
+                    pass
             job = {"job_title": text, "job_link": u, "company": ctx.company, "country": J.COUNTRY, "city": city or [],
                    "county": J.county_of(city), "remote": J.infer_remote(text)}
         elif job is None and fetched < 60:

@@ -488,6 +488,34 @@ def _h1(page_html: str) -> str:
     return html_to_text(m.group(1)) if m else ""
 
 
+def page_city(page_html: str, page_url: str = "") -> str | None:
+    """The city an ad PAGE names for its job: the JSON-LD JobPosting location, else the title / h1, else the one city its first 6000
+    characters mention (a page that lists several cities gives none). Used for ads whose link text gave a title but no place."""
+    for job in extract_jobpostings("x", page_html, page_url):
+        c = job.get("city")
+        c = c[0] if isinstance(c, list) and c else c
+        if c and isinstance(c, str):
+            return c
+    text = _ascii(html_to_text(re.sub(r"<(script|style)\b.*?</\1>", " ", page_html or "", flags=re.S | re.I)))
+    return infer_city(_h1(page_html)) or single_city(text[:6000]) or _labelled_city(text[:8000])
+
+
+_CITY_LABEL = re.compile(r"\b(?:locatie|location|oras|localitate|loc de munca|locul de munca|punct de lucru)\s*[:\-]\s*([^|;/()\n]{3,60})")
+
+
+def _labelled_city(text: str) -> str | None:
+    """"Locatie: Curtea de Arges - profesie job": the value after a location label, looked up among the ~30k Romanian localities."""
+    from . import model
+    for m in _CITY_LABEL.finditer(text or ""):
+        words = re.split(r"[\s,]+", re.split(r"\s-\s|,", m.group(1).strip())[0].strip())
+        for n in (3, 2, 1):
+            cand = " ".join(w for w in words[:n] if w)
+            city = model.best_city([cand]) if len(cand) >= 3 else ""
+            if city:
+                return city
+    return None
+
+
 def _slug_tokens(url: str) -> set[str]:
     return {t for t in re.findall(r"[a-z0-9]+", _ascii(urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1])) if len(t) >= 3}
 
@@ -541,7 +569,7 @@ def confirm_ad(company: str, ad_url: str, ad_html: str) -> dict | None:
     careers_ctx = bool(_CAREER_WORDS.search(urllib.parse.urlsplit(ad_url).path))  # /corporate/cariere/detalii/6886
     if not ((overlap and words >= 2 and strong >= 1) or (id_slug and ((words >= 5 and strong >= 2) or (careers_ctx and words >= 3 and strong >= 1)))):
         return None
-    city = infer_city(title) or single_city(text[:6000])
+    city = infer_city(title) or single_city(text[:6000]) or _labelled_city(text[:8000])
     remote = infer_remote(title, text[:6000]) or ([cleaned.workmode] if cleaned.workmode else [])
     job = {"job_title": title, "job_link": normalize_link(ad_url), "company": company, "country": COUNTRY,
            "city": city or [], "county": county_of(city), "remote": remote}

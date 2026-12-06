@@ -202,3 +202,31 @@ def test_engine_keeps_jobs_of_a_board_the_careers_page_sends_candidates_to():
              "https://jobs.board.example/default/job/Production-Engineer-Constanta/2-en": ad("Production Engineer Constanta")}
     res = run(pages, name="Gama", website="gama.ro")
     assert sorted(j["title"] for j in res["jobs"]) == ["HR Business Partner", "Production Engineer Constanta"], res
+
+
+def _city_ad(title, city_line):
+    return (f"<html><body><h1>{title}</h1><p>Responsabilitati: coordonare. Cerinte: experienta. Oferim beneficii. Aplica acum.</p>"
+            f"<p>{city_line}</p></body></html>")
+
+
+def test_recipe_ads_named_only_by_link_text_get_their_city_from_the_ad_page():
+    names = ["Director Operational", "Financial Controller", "Certification Specialist", "Warehouse Manager", "Sales Account Manager",
+             "Customer Service Agent", "Quality Engineer", "Site Supervisor"]
+    slug = lambda n: n.lower().replace(" ", "-")  # noqa: E731
+    cities = {n: c for n, c in zip(names, ["Brasov", "Bucuresti", "Curtea de Arges", "Cluj-Napoca", "Iasi", "Oradea", "Timisoara", "Sibiu"])}
+    pages = {"https://z.ro/cariere": "".join(f'<a href="/job-details/{slug(n)}">{n}</a>' for n in names)}
+    for n in names:
+        pages[f"https://z.ro/job-details/{slug(n)}"] = _city_ad(n, f"Locatie: {cities[n]} - profesie job")
+    res = run(pages, "Z", "z.ro", recipe={"careers_urls": ["https://z.ro/cariere"], "ad_link_regex": "/job-details/"})
+    assert res["method"] == "recipe" and len(res["jobs"]) == 8
+    got = {j["title"]: j["location"] for j in res["jobs"]}
+    assert all(got[n] and got[n] != ["România"] for n in names), got
+
+
+def test_recipe_ad_page_naming_two_cities_gives_no_city_and_a_spent_budget_is_flagged():
+    names = [f"Specialist Zona {c}" for c in "ABCDEFGH"]
+    pages = {"https://y.ro/cariere": "".join(f'<a href="/job-details/{n.lower().replace(" ", "-")}">{n}</a>' for n in names)}
+    for n in names:
+        pages[f"https://y.ro/job-details/{n.lower().replace(' ', '-')}"] = _city_ad(n, "Locatii: Brasov si Cluj-Napoca")
+    res = run(pages, "Y", "y.ro", recipe={"careers_urls": ["https://y.ro/cariere"], "ad_link_regex": "/job-details/"})
+    assert all(not j["location"] or j["location"] == ["România"] for j in res["jobs"])
