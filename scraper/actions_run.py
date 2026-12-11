@@ -30,6 +30,7 @@ MAX_MINUTES = 340          # a GitHub job is killed at 360; the rest is for savi
 SAFETY_SECONDS = 4 * 60    # kept free at the end of the budget for the last pass and the summary
 JOBS_PASS_MAX = 25 * 60    # one jobs pass never runs longer than this
 PASS_EVERY = 10 * 60       # a jobs pass starts every 10 minutes while the bridge keeps finding websites
+BRIDGE_REFRESH_PASSES = 4  # a new pass searches the website again for 1 firm in 4; the rest keep the previous answer
 
 
 def ensure_newline(path: str | Path) -> bool:
@@ -131,10 +132,51 @@ def default_commands(state: Path) -> tuple[list[str], list[str]]:
     return bridge, jobs
 
 
-def new_cycle(state: str | Path) -> dict:
+def refresh_bucket(cif: str, every: int) -> int:
+    """Stable bucket 0..every-1 of a firm, so each pass re-searches a different slice of the firms."""
+    digits = "".join(ch for ch in str(cif) if ch.isdigit())
+    if digits:
+        return int(digits) % every
+    return sum(str(cif).encode("utf-8")) % every
+
+
+def carry_over_sites(prev_docs: Path, docs: Path, cycle: int, every: int = BRIDGE_REFRESH_PASSES) -> dict:
+    """Copy the website answers of the previous pass into the new ``docs.jsonl``, except for the firms whose bucket is
+    due this pass (``refresh_bucket(cif) == cycle % every``): the bridge searches those again, so every firm gets a fresh
+    search once every ``every`` passes. The bridge skips the CIFs already in ``docs.jsonl``, so a carried firm costs
+    nothing; firms that are new in the firm list are not in ``prev`` and are searched as usual.
+
+    Measured on the first full pass (Dec 2026): the bridge searched 488,297 firms and found a website for 33,449; it is
+    most of a pass's wall-clock time, while most answers do not change from one pass to the next."""
+    kept = refreshed = 0
+    if every <= 1 or not prev_docs.exists():
+        return {"carried": 0, "refresh": 0}
+    seen: set = set()
+    with prev_docs.open(encoding="utf-8") as src, docs.open("w", encoding="utf-8") as dst:
+        for line in src:
+            try:
+                d = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            cif = d.get("id") if isinstance(d, dict) else None
+            if not cif or cif in seen:
+                continue
+            seen.add(cif)
+            if refresh_bucket(cif, every) == cycle % every:
+                refreshed += 1
+                continue
+            dst.write(json.dumps(d, ensure_ascii=False) + "\n")
+            kept += 1
+    return {"carried": kept, "refresh": refreshed}
+
+
+def new_cycle(state: str | Path, refresh_every: int = BRIDGE_REFRESH_PASSES) -> dict:
     """Start a new pass over all firms: the results of the finished pass move to ``prev/`` (only the last one is kept),
-    ``docs.jsonl`` / ``docs_site.jsonl`` / ``out/`` start empty, the run counter restarts and ``cycle`` goes up by one.
-    The list of firms (``firms_active.jsonl.gz``) and ``recipes/`` stay. Does nothing on a pass that has not finished."""
+    ``docs_site.jsonl`` / ``out/`` start empty, the run counter restarts and ``cycle`` goes up by one. ``docs.jsonl``
+    starts with the previous pass's website answers except a rotating 1/``refresh_every`` of the firms, which the bridge
+    searches again (``carry_over_sites``; ``refresh_every=1`` searches every firm again, as before).
+    The list of firms (``firms_active.jsonl.gz``), ``recipes/`` and ``schedule.json`` stay. Does nothing on a pass that
+    has not finished."""
     st = Path(state)
     try:
         done = json.loads((st / "run_summary.json").read_text(encoding="utf-8")).get("finished") is True
@@ -156,8 +198,10 @@ def new_cycle(state: str | Path) -> dict:
     except (OSError, ValueError):
         log = {}
     log = {"runs": 0, "cycle": int(log.get("cycle", 1)) + 1, "cycle_started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    carry = carry_over_sites(prev / "docs.jsonl", st / "docs.jsonl", log["cycle"], refresh_every)
+    log["carried"] = carry
     (st / "run_log.json").write_text(json.dumps(log), encoding="utf-8")
-    return {"started": True, "cycle": log["cycle"]}
+    return {"started": True, "cycle": log["cycle"], **carry}
 
 
 def run(state: str | Path, minutes: float, *, bridge_cmd: list[str] | None = None, jobs_cmd: list[str] | None = None,
@@ -240,9 +284,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--minutes", type=float, default=330)
     ap.add_argument("--max-runs", type=int, default=40, help="stop continuing after this many runs (safety net)")
     ap.add_argument("--new-cycle", action="store_true", help="start a new pass over all firms if the previous one finished")
+    ap.add_argument("--refresh-every", type=int, default=BRIDGE_REFRESH_PASSES,
+                    help="new pass: search the website again for 1 firm in N (1 = all firms, as before)")
     args = ap.parse_args(argv)
     if args.new_cycle:
-        print(json.dumps(new_cycle(args.state)), flush=True)
+        print(json.dumps(new_cycle(args.state, args.refresh_every)), flush=True)
     res = run(args.state, args.minutes, max_runs=args.max_runs)
     Path(args.state, "run_summary.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(res, indent=2, ensure_ascii=False), flush=True)

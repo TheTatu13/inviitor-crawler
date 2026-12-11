@@ -202,6 +202,11 @@ Activ in rularea programata:
 - **GET conditionat**: cache-ul de pagini (`state/cache`, pastrat intre rulari cu `actions/cache`) retine `ETag` /
   `Last-Modified`; dupa expirarea TTL (24h) pagina se reverifica si un `304` nu aduce corp si nu incarca site-ul
   (`net.not_modified` in raport). Intrarile mai vechi de 14 zile se sterg.
+- **Site-urile firmelor se pastreaza intre treceri** (2026-12-11, `actions_run.carry_over_sites`): prima trecere completa a cautat
+  site-ul pentru 488.297 de firme (gasit la 33.449), iar cautarea asta e cea mai mare parte din cele ~5 zile ale unei treceri.
+  O trecere noua pastreaza raspunsurile trecerii vechi si cauta din nou doar 1 firma din 4 (rotativ, dupa CIF), deci fiecare firma
+  e reverificata o data la 4 treceri. Firmele noi din lista se cauta normal. `--refresh-every 1` revine la cautarea completa.
+  Joburile se citesc in continuare la fiecare trecere, dupa `schedule.json` (firmele goale de mai multe ori sunt vizitate mai rar).
 
 Oprit (se porneste explicit, nu e nevoie de el acum):
 
