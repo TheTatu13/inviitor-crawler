@@ -140,11 +140,13 @@ def refresh_bucket(cif: str, every: int) -> int:
     return sum(str(cif).encode("utf-8")) % every
 
 
-def carry_over_sites(prev_docs: Path, docs: Path, cycle: int, every: int = BRIDGE_REFRESH_PASSES) -> dict:
+def carry_over_sites(prev_docs: Path, docs: Path, cycle: int, every: int = BRIDGE_REFRESH_PASSES,
+                     current: set | None = None) -> dict:
     """Copy the website answers of the previous pass into the new ``docs.jsonl``, except for the firms whose bucket is
     due this pass (``refresh_bucket(cif) == cycle % every``): the bridge searches those again, so every firm gets a fresh
     search once every ``every`` passes. The bridge skips the CIFs already in ``docs.jsonl``, so a carried firm costs
-    nothing; firms that are new in the firm list are not in ``prev`` and are searched as usual.
+    nothing; firms that are new in the firm list are not in ``prev`` and are searched as usual. With ``current`` (the CIFs
+    of the firm list now), a firm that left the list is dropped instead of carried.
 
     Measured on the first full pass (Dec 2026): the bridge searched 488,297 firms and found a website for 33,449; it is
     most of a pass's wall-clock time, while most answers do not change from one pass to the next."""
@@ -162,12 +164,33 @@ def carry_over_sites(prev_docs: Path, docs: Path, cycle: int, every: int = BRIDG
             if not cif or cif in seen:
                 continue
             seen.add(cif)
+            if current is not None and cif not in current:
+                continue
             if refresh_bucket(cif, every) == cycle % every:
                 refreshed += 1
                 continue
             dst.write(json.dumps(d, ensure_ascii=False) + "\n")
             kept += 1
     return {"carried": kept, "refresh": refreshed}
+
+
+def current_firms(state: Path) -> set | None:
+    """CIFs of the firm list now (``firms_active.jsonl``, unpacked from the .gz); None when it cannot be read."""
+    try:
+        path = unpack_firms(state)
+        ids = set()
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                try:
+                    d = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                cif = d.get("cif") or d.get("id") if isinstance(d, dict) else None
+                if cif:
+                    ids.add(str(cif))
+        return ids or None
+    except (OSError, EOFError, gzip.BadGzipFile, UnicodeDecodeError):
+        return None
 
 
 def new_cycle(state: str | Path, refresh_every: int = BRIDGE_REFRESH_PASSES) -> dict:
@@ -198,7 +221,7 @@ def new_cycle(state: str | Path, refresh_every: int = BRIDGE_REFRESH_PASSES) -> 
     except (OSError, ValueError):
         log = {}
     log = {"runs": 0, "cycle": int(log.get("cycle", 1)) + 1, "cycle_started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    carry = carry_over_sites(prev / "docs.jsonl", st / "docs.jsonl", log["cycle"], refresh_every)
+    carry = carry_over_sites(prev / "docs.jsonl", st / "docs.jsonl", log["cycle"], refresh_every, current_firms(st))
     log["carried"] = carry
     (st / "run_log.json").write_text(json.dumps(log), encoding="utf-8")
     return {"started": True, "cycle": log["cycle"], **carry}

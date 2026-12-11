@@ -89,3 +89,13 @@ def test_refresh_bucket_is_stable_and_handles_non_numeric_ids():
 def test_bridge_skips_the_carried_firms(tmp_path):
     from scraper import bridge
     assert bridge._done_ids(['{"id": "00000001", "website": []}\n', '{"id": "00000003"}\n']) == {"00000001", "00000003"}
+
+
+def test_new_cycle_drops_firms_that_left_the_firm_list(tmp_path):
+    import gzip
+    st = _state(tmp_path, True)
+    _docs(st, ["00000001", "00000003", "00000005"])
+    with gzip.open(st / "firms_active.jsonl.gz", "wt", encoding="utf-8") as fh:
+        fh.write('{"cif": "00000001", "company": "A"}\n{"cif": "00000005", "company": "C"}\n')
+    res = ar.new_cycle(st, refresh_every=4)
+    assert _ids(st / "docs.jsonl") == ["00000001", "00000005"] and res["carried"] == 2
