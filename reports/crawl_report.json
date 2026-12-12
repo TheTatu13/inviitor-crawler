@@ -1,0 +1,302 @@
+{
+  "time": {
+    "firms": 13146,
+    "seconds_total": 130123.4,
+    "requests_total": 34983,
+    "renders_total": 0,
+    "slowest_10pct_share": 0.288,
+    "by_method": {
+      "none": {
+        "firms": 12623,
+        "seconds": 120443.9,
+        "requests": 32624,
+        "renders": 0,
+        "jobs": 0
+      },
+      "anofm": {
+        "firms": 422,
+        "seconds": 4427.8,
+        "requests": 1133,
+        "renders": 0,
+        "jobs": 963
+      },
+      "recipe": {
+        "firms": 38,
+        "seconds": 2464.1,
+        "requests": 519,
+        "renders": 0,
+        "jobs": 482
+      },
+      "listing": {
+        "firms": 49,
+        "seconds": 2216.1,
+        "requests": 637,
+        "renders": 0,
+        "jobs": 215
+      },
+      "ats": {
+        "firms": 5,
+        "seconds": 417.4,
+        "requests": 35,
+        "renders": 0,
+        "jobs": 90
+      },
+      "jsonld": {
+        "firms": 9,
+        "seconds": 154.1,
+        "requests": 35,
+        "renders": 0,
+        "jobs": 15
+      }
+    },
+    "slowest": [
+      {
+        "cif": "18107744",
+        "company": "JYSK ROMÂNIA SRL",
+        "method": "recipe",
+        "seconds": 340.75,
+        "requests": 53,
+        "flags": [
+          "checks_capped"
+        ]
+      },
+      {
+        "cif": "14989507",
+        "company": "INTECO HOLDING SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "23630951",
+        "company": "TOPANEL PRODUCTION PANELS SA",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "13633055",
+        "company": "IPSOS SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "36229235",
+        "company": "INAMSTRO SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "39155361",
+        "company": "ANYTACOOKING S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "13861487",
+        "company": "LUGERA & MAKLER SRL",
+        "method": "recipe",
+        "seconds": 249.04,
+        "requests": 45,
+        "flags": [
+          "recipe_learned"
+        ]
+      },
+      {
+        "cif": "44631380",
+        "company": "RADIO HIT FM S.R.L.",
+        "method": "workday",
+        "seconds": 229.77,
+        "requests": 16,
+        "flags": [
+          "checks_capped"
+        ]
+      },
+      {
+        "cif": "10107633",
+        "company": "SALES CONSULTING SRL",
+        "method": "listing",
+        "seconds": 175.36,
+        "requests": 40,
+        "flags": [
+          "truncated"
+        ]
+      },
+      {
+        "cif": "19522633",
+        "company": "RANDSTAD DIGITAL ROMÂNIA S.R.L.",
+        "method": "listing",
+        "seconds": 170.44,
+        "requests": 40,
+        "flags": []
+      },
+      {
+        "cif": "43054624",
+        "company": "AUTO MEC ALL S.R.L.",
+        "method": "none",
+        "seconds": 144.21,
+        "requests": 2,
+        "flags": [
+          "truncated"
+        ]
+      },
+      {
+        "cif": "35118549",
+        "company": "DINAMIC STAND SRL",
+        "method": "none",
+        "seconds": 141.35,
+        "requests": 1,
+        "flags": [
+          "truncated"
+        ]
+      },
+      {
+        "cif": "41779049",
+        "company": "FLIXIER S.R.L.",
+        "method": "none",
+        "seconds": 140.2,
+        "requests": 2,
+        "flags": []
+      },
+      {
+        "cif": "38180804",
+        "company": "STONEPAV S.R.L.",
+        "method": "none",
+        "seconds": 135.36,
+        "requests": 1,
+        "flags": [
+          "truncated"
+        ]
+      },
+      {
+        "cif": "23807000",
+        "company": "TARGULDECARIERE S.R.L.",
+        "method": "listing",
+        "seconds": 132.28,
+        "requests": 38,
+        "flags": []
+      },
+      {
+        "cif": "18896397",
+        "company": "HOVAL SRL",
+        "method": "listing",
+        "seconds": 130.65,
+        "requests": 36,
+        "flags": []
+      },
+      {
+        "cif": "40453329",
+        "company": "MG VRANCEA EXPRES S.R.L.",
+        "method": "listing",
+        "seconds": 130.12,
+        "requests": 12,
+        "flags": []
+      },
+      {
+        "cif": "16070576",
+        "company": "SCANDIA FOOD SRL",
+        "method": "recipe",
+        "seconds": 128.92,
+        "requests": 19,
+        "flags": []
+      },
+      {
+        "cif": "44642193",
+        "company": "OPTEAM GSE S.R.L.",
+        "method": "none",
+        "seconds": 125.27,
+        "requests": 5,
+        "flags": []
+      },
+      {
+        "cif": "36755540",
+        "company": "MEISTERJOB.RO SRL",
+        "method": "none",
+        "seconds": 123.25,
+        "requests": 35,
+        "flags": []
+      }
+    ],
+    "flags": {
+      "uniform_titles": 7,
+      "recipe_drift": 6,
+      "hard_timeout": 5,
+      "truncated": 4,
+      "recipe_learned": 3,
+      "checks_capped": 2
+    },
+    "with_jobs": 522
+  },
+  "rejections": {
+    "raw_jobs": 1765,
+    "rejected": 26,
+    "reject_rate": 0.0147,
+    "by_reason": {
+      "LOW_CONFIDENCE": 17,
+      "INVALID_FIELDS": 8,
+      "NONJOB_URL": 1
+    },
+    "worst_firms": [
+      {
+        "cif": "34090016",
+        "rejected": 10,
+        "reasons": {
+          "LOW_CONFIDENCE": 10
+        }
+      },
+      {
+        "cif": "24415960",
+        "rejected": 8,
+        "reasons": {
+          "INVALID_FIELDS": 8
+        }
+      },
+      {
+        "cif": "23807000",
+        "rejected": 5,
+        "reasons": {
+          "LOW_CONFIDENCE": 5
+        }
+      },
+      {
+        "cif": "15991149",
+        "rejected": 1,
+        "reasons": {
+          "NONJOB_URL": 1
+        }
+      },
+      {
+        "cif": "11530967",
+        "rejected": 1,
+        "reasons": {
+          "LOW_CONFIDENCE": 1
+        }
+      },
+      {
+        "cif": "39543967",
+        "rejected": 1,
+        "reasons": {
+          "LOW_CONFIDENCE": 1
+        }
+      }
+    ]
+  }
+}

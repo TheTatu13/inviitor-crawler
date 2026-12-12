@@ -1,0 +1,20 @@
+{
+  "careers_urls": [
+    "https://gligoras.ro/cariere",
+    "https://gligoras.ro/cariere/789-agent-de-asigurari",
+    "https://gligoras.ro/cariere/790-sofer-uber-si-bolt",
+    "https://gligoras.ro/cariere/791-broker-de-asigurari",
+    "https://gligoras.ro/cariere/799-partener-uber-si-bolt",
+    "https://gligoras.ro/cariere/814-dispecer-transport-marfuri"
+  ],
+  "ad_link_regex": "^https://[^/]+/cariere/[^/?#]+(?:\\?.*)?$",
+  "pagination": {
+    "kind": "next"
+  },
+  "render": false,
+  "expected_min": 5,
+  "max_pages": 25,
+  "budget": 67,
+  "learned": "2026-12-09",
+  "source": "learned"
+}

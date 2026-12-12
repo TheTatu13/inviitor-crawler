@@ -1,0 +1,27 @@
+{
+  "careers_urls": [
+    "https://balneomedcenter.ro/informatii/cariere",
+    "https://balneomedcenter.ro/informatii/cariere/328-anunt-de-angajare",
+    "https://balneomedcenter.ro/informatii/cariere/347-anunt-angajare",
+    "https://balneomedcenter.ro/informatii/cariere/347-anunt-angajare?tmpl=component&amp%3Bprint=1&amp%3Blayout=default",
+    "https://balneomedcenter.ro/informatii/cariere/361-anunt-angajare-dec",
+    "https://balneomedcenter.ro/informatii/cariere/361-anunt-angajare-dec?tmpl=component&amp%3Bprint=1&amp%3Blayout=default",
+    "https://balneomedcenter.ro/informatii/cariere/38-anunt-angajari-medici-specialisti",
+    "https://balneomedcenter.ro/informatii/cariere/432-angajare-operator-echipament-de-inalta-performanta-rmn,-ct",
+    "https://balneomedcenter.ro/informatii/cariere/432-angajare-operator-echipament-de-inalta-performanta-rmn,-ct?tmpl=component&amp%3Bprint=1&amp%3Blayout=default",
+    "https://balneomedcenter.ro/informatii/cariere/433-angajare-operator-call-center",
+    "https://balneomedcenter.ro/informatii/cariere/433-angajare-operator-call-center?tmpl=component&amp%3Bprint=1&amp%3Blayout=default",
+    "https://balneomedcenter.ro/informatii/cariere/491-anunt-de-angajare-asistent-manager",
+    "https://balneomedcenter.ro/informatii/cariere/491-anunt-de-angajare-asistent-manager?tmpl=component&amp%3Bprint=1&amp%3Blayout=default"
+  ],
+  "ad_link_regex": "^https://[^/]+/informatii/cariere/[^/?#]+(?:\\?.*)?$",
+  "pagination": {
+    "kind": "next"
+  },
+  "render": false,
+  "expected_min": 14,
+  "max_pages": 25,
+  "budget": 67,
+  "learned": "2026-12-06",
+  "source": "learned"
+}

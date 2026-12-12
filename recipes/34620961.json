@@ -1,0 +1,18 @@
+{
+  "careers_urls": [
+    "https://tinmar.ro/cariere",
+    "https://tinmar.ro/ro/cariere",
+    "https://tinmar.ro/ro/cariere/asistent-manager-administrativ",
+    "https://tinmar.ro/ro/cariere/project-engineer-pv-bess",
+    "https://tinmar.ro/ro/cariere/project-manager-fotovoltaic",
+    "https://tinmar.ro/ro/cariere/project-manager-pv-bess"
+  ],
+  "ad_link_regex": "^https://[^/]+/ro/cariere/[^/?#]+(?:\\?.*)?$",
+  "pagination": null,
+  "render": false,
+  "expected_min": 4,
+  "max_pages": 1,
+  "budget": 18,
+  "learned": "2026-12-06",
+  "source": "learned"
+}

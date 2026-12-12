@@ -1,0 +1,13 @@
+{
+  "careers_urls": [
+    "https://talentspotter.ro/job-finder"
+  ],
+  "ad_link_regex": "^https://[^/]+/job\\-finder/[^/?#]+(?:\\?.*)?$",
+  "pagination": null,
+  "render": false,
+  "expected_min": 7,
+  "max_pages": 1,
+  "budget": 19,
+  "learned": "2026-12-10",
+  "source": "learned"
+}
