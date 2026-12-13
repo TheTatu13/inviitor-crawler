@@ -1,0 +1,455 @@
+{
+  "time": {
+    "firms": 33493,
+    "seconds_total": 317607.1,
+    "requests_total": 87532,
+    "renders_total": 0,
+    "slowest_10pct_share": 0.31,
+    "by_method": {
+      "none": {
+        "firms": 32676,
+        "seconds": 301230.2,
+        "requests": 83518,
+        "renders": 0,
+        "jobs": 0
+      },
+      "anofm": {
+        "firms": 619,
+        "seconds": 6473.3,
+        "requests": 1660,
+        "renders": 0,
+        "jobs": 1404
+      },
+      "listing": {
+        "firms": 102,
+        "seconds": 4839.0,
+        "requests": 1304,
+        "renders": 0,
+        "jobs": 535
+      },
+      "recipe": {
+        "firms": 68,
+        "seconds": 4215.9,
+        "requests": 926,
+        "renders": 0,
+        "jobs": 868
+      },
+      "ats": {
+        "firms": 9,
+        "seconds": 552.1,
+        "requests": 53,
+        "renders": 0,
+        "jobs": 116
+      },
+      "jsonld": {
+        "firms": 19,
+        "seconds": 296.6,
+        "requests": 71,
+        "renders": 0,
+        "jobs": 34
+      }
+    },
+    "slowest": [
+      {
+        "cif": "14114463",
+        "company": "MEDIA IMPACT SRL",
+        "method": "none",
+        "seconds": 590.96,
+        "requests": 2,
+        "flags": []
+      },
+      {
+        "cif": "18107744",
+        "company": "JYSK ROMÂNIA SRL",
+        "method": "recipe",
+        "seconds": 340.75,
+        "requests": 53,
+        "flags": [
+          "checks_capped"
+        ]
+      },
+      {
+        "cif": "14989507",
+        "company": "INTECO HOLDING SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "23630951",
+        "company": "TOPANEL PRODUCTION PANELS SA",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "13633055",
+        "company": "IPSOS SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "36229235",
+        "company": "INAMSTRO SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "39155361",
+        "company": "ANYTACOOKING S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "38487303",
+        "company": "GIRLS OWN COSMETICS S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "16998900",
+        "company": "SERITEX SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "44719963",
+        "company": "ANTOSTAN PREMIUM S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "35609155",
+        "company": "EDIL SPA CONSTRUCT SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "35812248",
+        "company": "STARPIESEAUTO SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "43311493",
+        "company": "MAGAZIN CHESTII S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "50504144",
+        "company": "PRINTACHE ART S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "50218347",
+        "company": "VERTEBRIO BEAUTY S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "48894568",
+        "company": "EXQUISITE ECO 23 S.R.L.",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "21886962",
+        "company": "DELTA MED SRL",
+        "method": "none",
+        "seconds": 300,
+        "requests": 0,
+        "flags": [
+          "hard_timeout"
+        ]
+      },
+      {
+        "cif": "39327807",
+        "company": "KIKI CRI AUTO S.R.L.",
+        "method": "none",
+        "seconds": 294.59,
+        "requests": 1,
+        "flags": [
+          "truncated"
+        ]
+      },
+      {
+        "cif": "47402187",
+        "company": "MAGAZIN HIDRAULICE S.R.L.",
+        "method": "none",
+        "seconds": 294.31,
+        "requests": 2,
+        "flags": []
+      },
+      {
+        "cif": "50005101",
+        "company": "MACHINERY LINE S.R.L.",
+        "method": "none",
+        "seconds": 289.03,
+        "requests": 1,
+        "flags": [
+          "truncated"
+        ]
+      }
+    ],
+    "flags": {
+      "truncated": 20,
+      "hard_timeout": 15,
+      "recipe_drift": 9,
+      "uniform_titles": 8,
+      "recipe_learned": 5,
+      "checks_capped": 3,
+      "engine_error": 1
+    },
+    "with_jobs": 814
+  },
+  "rejections": {
+    "raw_jobs": 2957,
+    "rejected": 65,
+    "reject_rate": 0.022,
+    "by_reason": {
+      "LOW_CONFIDENCE": 36,
+      "JUNK_TITLE": 12,
+      "INVALID_FIELDS": 8,
+      "NONJOB_URL": 5,
+      "NONJOB_TITLE": 4
+    },
+    "worst_firms": [
+      {
+        "cif": "16232627",
+        "rejected": 12,
+        "reasons": {
+          "LOW_CONFIDENCE": 12
+        }
+      },
+      {
+        "cif": "34090016",
+        "rejected": 10,
+        "reasons": {
+          "LOW_CONFIDENCE": 10
+        }
+      },
+      {
+        "cif": "24415960",
+        "rejected": 8,
+        "reasons": {
+          "INVALID_FIELDS": 8
+        }
+      },
+      {
+        "cif": "12177830",
+        "rejected": 7,
+        "reasons": {
+          "NONJOB_URL": 2,
+          "NONJOB_TITLE": 2,
+          "LOW_CONFIDENCE": 3
+        }
+      },
+      {
+        "cif": "35182126",
+        "rejected": 7,
+        "reasons": {
+          "NONJOB_URL": 2,
+          "NONJOB_TITLE": 2,
+          "LOW_CONFIDENCE": 3
+        }
+      },
+      {
+        "cif": "44608701",
+        "rejected": 6,
+        "reasons": {
+          "JUNK_TITLE": 6
+        }
+      },
+      {
+        "cif": "44411482",
+        "rejected": 6,
+        "reasons": {
+          "JUNK_TITLE": 6
+        }
+      },
+      {
+        "cif": "23807000",
+        "rejected": 5,
+        "reasons": {
+          "LOW_CONFIDENCE": 5
+        }
+      },
+      {
+        "cif": "15991149",
+        "rejected": 1,
+        "reasons": {
+          "NONJOB_URL": 1
+        }
+      },
+      {
+        "cif": "11530967",
+        "rejected": 1,
+        "reasons": {
+          "LOW_CONFIDENCE": 1
+        }
+      },
+      {
+        "cif": "39543967",
+        "rejected": 1,
+        "reasons": {
+          "LOW_CONFIDENCE": 1
+        }
+      },
+      {
+        "cif": "49567009",
+        "rejected": 1,
+        "reasons": {
+          "LOW_CONFIDENCE": 1
+        }
+      }
+    ]
+  },
+  "hosts_worst": [
+    {
+      "host": "duette.ro",
+      "requests": 4,
+      "errors": 3,
+      "seconds": 38.981
+    },
+    {
+      "host": "vip-parking.ro",
+      "requests": 7,
+      "errors": 2,
+      "seconds": 75.45
+    },
+    {
+      "host": "mediere.anofm.ro",
+      "requests": 67,
+      "errors": 0,
+      "seconds": 56.124
+    },
+    {
+      "host": "emiradent.ro",
+      "requests": 2,
+      "errors": 0,
+      "seconds": 1.429
+    },
+    {
+      "host": "next2uclinic.ro",
+      "requests": 2,
+      "errors": 0,
+      "seconds": 3.214
+    },
+    {
+      "host": "oneminamed.ro",
+      "requests": 4,
+      "errors": 0,
+      "seconds": 3.824
+    },
+    {
+      "host": "www.next2uclinic.ro",
+      "requests": 2,
+      "errors": 0,
+      "seconds": 1.958
+    },
+    {
+      "host": "inticenter.ro",
+      "requests": 4,
+      "errors": 0,
+      "seconds": 7.042
+    },
+    {
+      "host": "dental.ro",
+      "requests": 2,
+      "errors": 0,
+      "seconds": 1.908
+    },
+    {
+      "host": "dentalview.ro",
+      "requests": 4,
+      "errors": 0,
+      "seconds": 7.188
+    },
+    {
+      "host": "respysal.ro",
+      "requests": 3,
+      "errors": 0,
+      "seconds": 2.832
+    },
+    {
+      "host": "favoritdentalclinic.ro",
+      "requests": 3,
+      "errors": 0,
+      "seconds": 6.569
+    },
+    {
+      "host": "sensidentmed.ro",
+      "requests": 4,
+      "errors": 0,
+      "seconds": 4.622
+    },
+    {
+      "host": "psihoconsult.ro",
+      "requests": 3,
+      "errors": 0,
+      "seconds": 1.814
+    },
+    {
+      "host": "psihomedcare.ro",
+      "requests": 4,
+      "errors": 0,
+      "seconds": 5.84
+    }
+  ]
+}

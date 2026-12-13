@@ -1,0 +1,17 @@
+{
+  "careers_urls": [
+    "https://www.lugera.ro/jobex/public/ro",
+    "https://www.lugera.ro/jobex/public/ro/my-account-settings",
+    "https://www.lugera.ro/jobex/public/ro/my-applications"
+  ],
+  "ad_link_regex": "^https://[^/]+/jobex/public/ro/job\\-details/[^/?#]+(?:\\?.*)?$",
+  "pagination": {
+    "kind": "next"
+  },
+  "render": false,
+  "expected_min": 20,
+  "max_pages": 25,
+  "budget": 67,
+  "learned": "2026-12-11",
+  "source": "learned"
+}

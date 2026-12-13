@@ -1,0 +1,30 @@
+{
+  "firms_done": 33493,
+  "firms_with_jobs": 814,
+  "jobs_total": 2957,
+  "dead_links": 230,
+  "by_method": {
+    "none": 32676,
+    "recipe": 68,
+    "listing": 102,
+    "anofm": 619,
+    "workday": 4,
+    "jsonld": 19,
+    "personio": 1,
+    "lever": 1,
+    "workable": 3
+  },
+  "flags": {
+    "recipe_learned": 5,
+    "uniform_titles": 8,
+    "checks_capped": 3,
+    "recipe_drift": 9,
+    "hard_timeout": 15,
+    "truncated": 20,
+    "engine_error": 1
+  },
+  "requests": 87532,
+  "renders": 0,
+  "firms_left": 0,
+  "dry_run": true
+}

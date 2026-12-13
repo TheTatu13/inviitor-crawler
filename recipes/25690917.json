@@ -1,0 +1,17 @@
+{
+  "careers_urls": [
+    "https://martico.ro/en/careers",
+    "https://martico.ro/en/careers/10-import-operations-coordinator",
+    "https://martico.ro/en/careers/3-export-specialist-coordinator",
+    "https://martico.ro/en/careers/4-airfreight-specialist",
+    "https://martico.ro/en/careers/6-sales-executive"
+  ],
+  "ad_link_regex": "^https://[^/]+/en/careers/[^/?#]+(?:\\?.*)?$",
+  "pagination": null,
+  "render": false,
+  "expected_min": 4,
+  "max_pages": 1,
+  "budget": 18,
+  "learned": "2026-12-12",
+  "source": "learned"
+}

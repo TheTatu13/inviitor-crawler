@@ -1,0 +1,14 @@
+{
+  "careers_urls": [
+    "https://globalinvestment.ro/company-overview/careers",
+    "https://globalinvestment.ro/job-listing-grid"
+  ],
+  "ad_link_regex": "^https://[^/]+/careers_archive/[^/?#]+(?:\\?.*)?$",
+  "pagination": null,
+  "render": false,
+  "expected_min": 5,
+  "max_pages": 1,
+  "budget": 19,
+  "learned": "2026-12-09",
+  "source": "learned"
+}

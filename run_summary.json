@@ -1,0 +1,12 @@
+{
+  "run": 8,
+  "finished": true,
+  "failed": false,
+  "reason": "all firms checked",
+  "firms_total": 488297,
+  "firms_checked": 488297,
+  "firms_with_site": 33493,
+  "firms_jobs_done": 33493,
+  "job_lines": 2957,
+  "seconds": 4745
+}
